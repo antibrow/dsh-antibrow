@@ -1,0 +1,17 @@
+# Development overlay: run the SDK from a working checkout instead of npm.
+#
+#   export ANTIBROW_SDK_CLI=<checkout>/dist/cli.js   # build it first
+#   dsh --profile <name> --patch <this file>
+#
+# It targets this bundle's row by id, and a patch replaces the row's whole
+# `config`, so every key it owns is restated here.
+- id: mcp-antibrow
+  config:
+    serverName: antibrow
+    transport: stdio
+    command: node
+    args:
+      - !!js process.env.ANTIBROW_SDK_CLI
+      - '--mcp'
+    env:
+      ANTI_DETECT_BROWSER_KEY: !!js process.env.ANTI_DETECT_BROWSER_KEY

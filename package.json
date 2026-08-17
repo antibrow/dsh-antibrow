@@ -1,0 +1,31 @@
+{
+  "name": "dsh-antibrow",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness plugin: an agent browser with a persistent identity - engine-level fingerprint spoofing, per-profile cookies and passkeys, residential proxy egress.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "browser",
+    "anti-detect",
+    "fingerprint",
+    "proxy",
+    "automation"
+  ],
+  "files": [
+    "cordis.patch.yml",
+    "cordis.patch.local.yml",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/antibrow/dsh-antibrow.git"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

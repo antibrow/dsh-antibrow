@@ -1,0 +1,17 @@
+# Smoke harness: drives the bridged tools through the real harness pipeline
+# without a model, so it needs no model credentials. See ./README.md.
+- name: '@deepseek-ai/dsh-system-prompt'
+- name: '@deepseek-ai/dsh-tools'
+- name: './probe.js'
+- id: mcp-antibrow
+  name: '@deepseek-ai/dsh-mcp-client'
+  config:
+    serverName: antibrow
+    transport: stdio
+    # The expressions are quoted: an unquoted `?` is YAML's complex-key syntax,
+    # and the row silently composes into a map instead of a string.
+    command: !!js "process.env.ANTIBROW_SDK_CLI ? 'node' : 'npx'"
+    args: !!js "process.env.ANTIBROW_SDK_CLI ? [process.env.ANTIBROW_SDK_CLI, '--mcp'] : ['-y', 'anti-detect-browser@^2.19.1', '--mcp']"
+    failOnStartupError: true
+    env:
+      ANTI_DETECT_BROWSER_KEY: !!js process.env.ANTI_DETECT_BROWSER_KEY

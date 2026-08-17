@@ -1,0 +1,21 @@
+# Bridges the anti-detect-browser MCP server into the harness. The model sees
+# its tools as mcp__antibrow__<name>.
+#
+# The version is pinned: 2.19.1 is the first release whose close path ends the
+# browser process rather than just dropping the CDP link. On an older one a
+# closed session leaves the browser running, which keeps the profile locked -
+# the next launch of that profile fails before CDP is ready - and holds a
+# license concurrency slot for the rest of the run.
+- insert:
+    - id: mcp-antibrow
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: antibrow
+        transport: stdio
+        command: npx
+        args:
+          - '-y'
+          - 'anti-detect-browser@^2.19.1'
+          - '--mcp'
+        env:
+          ANTI_DETECT_BROWSER_KEY: !!js process.env.ANTI_DETECT_BROWSER_KEY

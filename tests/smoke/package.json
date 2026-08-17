@@ -1,0 +1,9 @@
+{
+  "name": "dsh-antibrow-smoke",
+  "private": true,
+  "type": "module",
+  "description": "Harness composition for the smoke test; not published.",
+  "dependencies": {
+    "@deepseek-ai/dsh": "^0.1.0-rc.6"
+  }
+}
