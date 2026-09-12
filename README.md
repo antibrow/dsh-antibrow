@@ -3,6 +3,11 @@
 A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) plugin that
 gives the agent a browser with an identity.
 
+The browser is [AntiBrow](https://antibrow.com): a Chromium fork with fingerprint
+configuration at engine level, driven through the standard Playwright API. SDK docs are
+at [antibrow.com/docs](https://antibrow.com/docs), and the dated detection measurements -
+including the checks that fail - are at [antibrow.com/reports](https://antibrow.com/reports).
+
 ```
 dsh plugin --profile <name> add dsh-antibrow
 ```
@@ -178,6 +183,13 @@ the browser process instead of only dropping the debugging connection. On an
 older one a closed session leaves the browser running, which keeps that
 profile's directory locked - the next launch of it dies before the debugging
 connection is ready - and holds a concurrency slot for the rest of the run.
+
+## Links
+
+- Product: https://antibrow.com
+- SDK documentation: https://antibrow.com/docs/sdk
+- MCP server: https://antibrow.com/docs/mcp
+- Detection measurements (CC BY 4.0, failures included): https://antibrow.com/reports
 
 ## License
 
